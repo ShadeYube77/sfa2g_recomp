@@ -1,0 +1,6 @@
+# Instruction patches applied to the module (zero6_usa.bin) before translation: address  new-word  (comment)
+# Guy's stage: Cody stares at a female fighter standing to his left and Jessica slaps him (arcade SFA2/Zero 2 Alpha).
+# The Anthology's routine (0x275CD0) builds the "which player qualifies" bits, then overwrites them with an
+# unrelated register (sh v1,0x1128 <- 0x1124, always 0 in a fight) before dispatching on them, so the reaction
+# never starts. Dropping that store makes it dispatch on the bits as the arcade does.
+0x275d6c 0x00000000  sh v1,4392(v0) -> nop

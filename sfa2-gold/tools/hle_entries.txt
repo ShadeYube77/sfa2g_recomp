@@ -1,0 +1,16 @@
+# Anthology functions always replaced by hand-written code (one hex address per line)
+1076b0  # sceSifCallRpc: remote call to the IOP (sound driver, disc, memory card)
+159530  # Q-Sound register write (Z80 port 0xD002): handled by src/qsound.c
+134808  # ADXT_StartAfs(handle, partition, file): arranged music, src/adx.c
+131c68  # ADXT_Stop
+1339f8  # ADXT_Pause(handle, on)
+132a70  # ADXT_SetOutVol(handle, 0.1 dB)
+132750  # ADXT_SetOutPan (ignored: tracks are stereo)
+12aab0  # ADXT_StartSeamless (logged; not used by Gold as far as seen)
+134c48  # ADXT_StartMemIdx (logged)
+150250  # shell text: character size (w, h)          -> src/overlay.c
+150270  # shell text: position (x, y) in 640x480
+150290  # shell text: colour (PS2 RGBA, 0x80 = full)
+150340  # shell text: print Shift-JIS string
+14aee0  # shell: draw controller-button icon (id, x, y, w, h) -> src/overlay.c
+147570  # sound-effect command queue (port/effect/key, volume, pan) -> src/spu.c

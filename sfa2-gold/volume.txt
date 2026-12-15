@@ -1,0 +1,9 @@
+# Volume levels, in percent of the built-in balance (100 = default, 0-400). Read at startup.
+# music  = soundtrack (arranged or original)
+# arcade = fight voices and sound effects (the arcade sound chip)
+# ps2    = Cammy's voice and the menu sounds
+music=100
+arcade=100
+ps2=100
+# arcade_sound = 1: arcade board Q-Sound (3D filter, echo; needs dl-1425.bin next to the exe), 0: as the PS2. F4 switches in game.
+arcade_sound=1
