@@ -1,8 +1,6 @@
 # Street Fighter Alpha 2 Gold Recompilation (PC)
 
-Native Windows versions of two games from **Street Fighter Alpha Anthology** (PS2, USA, SLUS-21317):
-
-- **Street Fighter Alpha 2 Gold** (`sfa2-gold/`)
+Native Windows of **Street Fighter Alpha 2 Gold** (`sfa2-gold/`) from **Street Fighter Alpha Anthology** (PS2, USA, SLUS-21317).
 
 The games' own code was translated from the PS2 disc to C and rebuilt as Windows programs, with a
 hand-written runtime for the parts the PS2 provided: graphics, sound, controllers and the Anthology menus.
