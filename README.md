@@ -1,6 +1,9 @@
-# Street Fighter Alpha 2 Gold Recompilation (PC)
+# Street Fighter Alpha 2 Gold & Street Fighter Alpha 3 Upper — PC recompilations
 
-Native Windows of **Street Fighter Alpha 2 Gold** (`sfa2-gold/`) from **Street Fighter Alpha Anthology** (PS2, USA, SLUS-21317).
+Native Windows versions of two games from **Street Fighter Alpha Anthology** (PS2, USA, SLUS-21317):
+
+- **Street Fighter Alpha 2 Gold** (`sfa2-gold/`)
+- **Street Fighter Alpha 3 Upper** (`sfa3-upper/`)
 
 The games' own code was translated from the PS2 disc to C and rebuilt as Windows programs, with a
 hand-written runtime for the parts the PS2 provided: graphics, sound, controllers and the Anthology menus.
@@ -25,9 +28,8 @@ the fixes below.
 
 **Sound**
 - **Arcade sound**: effects and voices play through an emulation of the arcade board's Q-Sound chip, including
-  its 3D filter and echo if you add `dl-1425.bin` (see below). Alpha 3 Upper's PS2 version had replaced its
+  its 3D filter and echo using `dl-1425.bin` (required, see below). Alpha 3 Upper's PS2 version had replaced its
   arcade sound with PS2 samples; here its arcade sound program from the disc runs on an emulated Z80 instead.
-  F4 switches to the PS2 versions' sound.
 - The **arranged soundtrack** from the disc.
 - Separate volume levels for music, effects and (Alpha 3 Upper) the announcer, in `volume.txt`.
 
@@ -57,8 +59,7 @@ Each game's `README.txt` lists all keys and settings. `NOTES.md` holds the resea
   - *C++ CMake tools for Windows*
   - *C++ Clang Compiler for Windows*
 - **Python 3** (python.org).
-- Optional: **`dl-1425.bin`**, the arcade Q-Sound chip's program, from MAME's `qsound.zip` (your own MAME set).
-  Without it the arcade sound still plays, just without the chip's 3D filter and echo.
+- **`dl-1425.bin`, required**: the arcade Q-Sound chip's program, from your own MAME `qsound.zip`.
 
 ## Building
 
@@ -75,7 +76,7 @@ Do this once for each game, inside its folder (`sfa2-gold` or `sfa3-upper`):
    PCSX2 save states are compressed with Zstandard. If Python asks for it, run `python -m pip install zstandard`
    and try again. `seed.bin` holds the Anthology's own start-up state, which the games still take from a save
    state instead of running the Anthology's menu program.
-4. Optional: copy `dl-1425.bin` next to the exe.
+4. Copy `dl-1425.bin` next to the exe.
 5. Run the exe. The first time, it asks for the ISO and remembers it.
 
 ## Not included, by design

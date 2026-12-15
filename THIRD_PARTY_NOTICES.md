@@ -2,7 +2,7 @@
 
 ## MAME Q-Sound high-level emulation
 
-`src/qsound.c` (arcade mode) follows the Q-Sound DSP high-level emulation in MAME
+`src/qsound.c` follows the Q-Sound DSP high-level emulation in MAME
 (`src/devices/sound/qsoundhle.cpp`) by superctr and Valley Bell, licensed under the BSD-3-Clause licence:
 
     Copyright (c) superctr, Valley Bell

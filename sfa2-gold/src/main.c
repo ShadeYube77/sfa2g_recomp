@@ -2,7 +2,7 @@
 #include <stdio.h>
 /* SFA2 Gold recomp - main program. Double-click sfa2g.exe (finds the disc image itself, see find_iso).
    Keys: P pause (front end), R soft reset, F1 aspect (square pixels / 4:3), F2 integer scaling, F3 V-sync, F11 fullscreen,
-         F4 arcade / PS2 sound, F5/F6 frame delay, F9 test tone (audio check), Esc quit. Starts fullscreen with integer scaling and V-sync on.
+         F5/F6 frame delay, F9 test tone (audio check), Esc quit. Starts fullscreen with integer scaling and V-sync on.
    Player 1 keyboard: arrows move, A/S/D = Square/Triangle/R1, Z/X/C = Cross/Circle/R2, Q/W = L1/L2, Enter = Start, 5 = coin.
    Controllers (first = player 1, second = player 2), PlayStation-style layout:
      Square/X, Triangle/Y, Cross/A, Circle/B, L1/LB, R1/RB, L2/LT, R2/RT = the PS2 buttons (actions are set in the
@@ -192,8 +192,9 @@ int main(int argc,char **argv){
     { char vp[1024]; SDL_snprintf(vp,sizeof vp,"%svolume.txt",SDL_GetBasePath()); audio_load_config(vp); }
     { char sp[1024]; SDL_snprintf(sp,sizeof sp,"%ssettings.sav",SDL_GetBasePath());
       SDL_Log(game_settings_init(sp) ? "Settings loaded from %s" : "No saved settings yet (%s)", sp); }
-    { char dp[1024]; SDL_snprintf(dp,sizeof dp,"%sdl-1425.bin",SDL_GetBasePath());
-      SDL_Log(qsound_load_dsp(dp) ? "Q-Sound DSP ROM loaded: arcade sound available (F4)" : "No dl-1425.bin next to the exe: PS2 sound only"); }
+    { char dp[1024]; SDL_snprintf(dp,sizeof dp,"%sdl-1425.bin",SDL_GetBasePath());   /* arcade Q-Sound DSP ROM: required */
+      if(!qsound_load_dsp(dp)){ fail("dl-1425.bin was not found next to the exe.\n\nThe arcade Q-Sound chip's program is needed for the sound.\nCopy dl-1425.bin from your own MAME qsound.zip into this folder."); return 1; }
+      SDL_Log("Q-Sound DSP ROM loaded"); }
     video_init(); game_boot(); open_pads();
     SDL_AudioSpec as={SDL_AUDIO_S16,2,AUDIO_RATE};
     SDL_AudioStream *audio=SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&as,NULL,NULL);
@@ -241,7 +242,6 @@ int main(int argc,char **argv){
                 if(e.key.key==SDLK_P && !e.key.repeat) paused=!paused;
                 if(e.key.key==SDLK_R && !e.key.repeat){ game_reset(); paused=0; }
                 if(e.key.key==SDLK_F3 && !e.key.repeat){ vsync=!vsync; vsync_pref=vsync; SDL_SetRenderVSync(ren,vsync); osd_msg=vsync?"V-SYNC ON":"V-SYNC OFF"; osd_until=SDL_GetTicks()+2000; SDL_Log("V-sync %s",vsync?"on":"off"); display_save(); }
-                if(e.key.key==SDLK_F4){ if(qsound_arcade_available()){ qsound_arcade=!qsound_arcade; osd_msg=qsound_arcade?"ARCADE SOUND (Q-SOUND DSP)":"PS2 SOUND"; } else osd_msg="ARCADE SOUND NEEDS dl-1425.bin"; osd_until=SDL_GetTicks()+2000; SDL_Log("%s",osd_msg); }
                 if((e.key.key==SDLK_F5||e.key.key==SDLK_F6) && !e.key.repeat){
                     static char m[64];
                     if(e.key.key==SDLK_F5) frame_delay = frame_delay<0 ? -1 : frame_delay-1;

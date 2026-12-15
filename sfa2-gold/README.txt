@@ -10,7 +10,7 @@ sfa2g.log   - log of the last run (there is no console window).
 Starts fullscreen, 4:3, integer scaling and V-sync on. Command-line options (in a shortcut or run.bat):
   --windowed, --no-vsync, --renderer=...
 Keys: P pause (simple freeze), R soft reset, F1 aspect (4:3 / square pixels), F2 integer scaling, F3 V-sync on/off (saved),
-  F4 arcade / PS2 sound, F5 / F6 frame delay, F7 refresh wait (lowest lag), F9 test tone, F11 fullscreen, Esc quit.
+  F5 / F6 frame delay, F7 refresh wait (lowest lag), F9 test tone, F11 fullscreen, Esc quit.
 Player 1 keyboard: arrows move, A/S/D = Square/Triangle/R1, Z/X/C = Cross/Circle/R2, Q/W = L1/L2, Enter = Start, 5 = coin.
 Controllers (first = P1, second = P2), PlayStation layout:
   Square/X, Triangle/Y, Cross/A, Circle/B, L1/LB, R1/RB, L2/LT, R2/RT = the PS2 buttons;
@@ -32,12 +32,12 @@ after the ISO path in run.bat, and pick the matching API in ReShade.
 
 VOLUME
   volume.txt (next to sfa2g.exe) sets music / arcade (fight voices + effects) / ps2 (Cammy + menus)
-  as percent of the default balance, and arcade_sound=1/0. Edit and restart the game.
+  as percent of the default balance. Edit and restart the game.
 
-ARCADE SOUND
-  With dl-1425.bin (the Q-Sound DSP ROM from MAME's qsound.zip) next to sfa2g.exe, the fight voices and
-  effects go through the arcade board's Q-Sound DSP (3D filter, echo) instead of the PS2 version's plain
-  mixer. F4 switches between the two while playing.
+ARCADE SOUND (dl-1425.bin required)
+  The fight voices and effects go through the arcade board's Q-Sound chip (3D filter, echo). This needs
+  dl-1425.bin, the chip's program from your own MAME qsound.zip, next to sfa2g.exe; the game won't start
+  without it.
 
 SETTINGS
   Options (game options, button setup, sound, hidden settings) are saved automatically to settings.sav
