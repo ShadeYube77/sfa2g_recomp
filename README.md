@@ -1,4 +1,4 @@
-# Street Fighter Alpha 2 Gold & Street Fighter Alpha 3 Upper — PC recompilations
+# Street Fighter Alpha 2 Gold Recompilation (PC)
 
 Native Windows versions of two games from **Street Fighter Alpha Anthology** (PS2, USA, SLUS-21317):
 
