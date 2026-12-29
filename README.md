@@ -20,7 +20,7 @@ ordinary PC code. That is what makes the picture and input lag below possible.
 ## The game
 
 - **All the modes:** Arcade, Versus, Training, Dramatic Battle and Survival.
-- **The full roster:** **Cammy** joins the Alpha 2 roster in Gold, so you can play her alongside the full Alpha 2 cast.
+- **The full roster:** **Cammy** joins the Alpha 2 roster in Gold, unlocked from the start.
 
 ## Highlights
 
@@ -96,7 +96,6 @@ Q / W = L1 / L2, Enter = Start, 5 = coin.
 - **Street Fighter Alpha Anthology (USA, SLUS-21317)** as an ISO, made from your own disc.
 - **`dl-1425.bin`, required**: the arcade Q-Sound chip's program, from your own MAME `qsound.zip`. The game
   won't start without it.
-- **PCSX2**, only to make one save state (see step 3).
 - **Visual Studio 2022** (the free Community edition) with:
   - *Desktop development with C++*
   - *C++ CMake tools for Windows*
@@ -111,14 +110,8 @@ In this folder:
    `python tools\setup_game.py "C:\path\to\Street Fighter Alpha Anthology (USA).iso"`
    This reads the game's files from the ISO and writes the translated code to `gen\` (under a minute).
 2. **Build:** double-click `build.bat`. The first build downloads SDL3 and takes a few minutes; you get `sfa2g.exe`.
-3. **Make `seed.bin`:** in PCSX2, boot the Anthology, start Street Fighter Alpha 2 Gold from its menu, and save a state once the
-   game is running (the title screen is easiest). Then run:
-   `python tools\make_seed.py "<that save state .p2s>" sfa2g`
-   PCSX2 save states are compressed with Zstandard. If Python asks for it, run `python -m pip install zstandard`
-   and try again. `seed.bin` holds the Anthology's own start-up state, which the game takes from a save state instead
-   of running the Anthology's menu program.
-4. Copy **`dl-1425.bin`** next to `sfa2g.exe`.
-5. Run `sfa2g.exe`. The first time, it asks for your ISO and remembers it.
+3. Copy **`dl-1425.bin`** next to `sfa2g.exe`.
+4. Run `sfa2g.exe`. The first time, it asks for your ISO and remembers it.
 
 `README.txt` has more detail on volume, settings files and ReShade (in its installer, pick the exe and *Microsoft DirectX 10/11/12*). `NOTES.md` holds the research notes.
 
@@ -134,7 +127,7 @@ Edit it, then restart the game.
 ## Not included, by design
 
 This repository contains only original code: the runtime, the translator and the tools. The translated game code
-(`gen\`), `seed.bin`, `dl-1425.bin` and anything from the disc are made on your own machine from your own copy,
+(`gen\`), `dl-1425.bin` and anything from the disc are made on your own machine from your own copy,
 and must not be shared. Street Fighter and all related names are trademarks of Capcom. This is an unofficial fan
 project, not affiliated with or endorsed by Capcom.
 
