@@ -1,0 +1,5 @@
+# Call targets found at run time (one hex address per line)
+12b220  # shell callback, called from 146468
+12b2a8  # shell callback, called from 146518
+154680 # shell callback, called from 1466f4
+420d20  # empty routine (rts), reached through a 68000 pointer table
