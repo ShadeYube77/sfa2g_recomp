@@ -1,0 +1,14 @@
+json
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Street Fighter Alpha 2 Gold",
+  "system": "PS2",
+  "type": "recomp",
+  "status": "released",
+  "approach": "Static recompilation of the PS2 game code to C, with a hand-written Windows runtime (Direct3D 11, arcade Q-Sound emulation)",
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-21317"
+  },
+  "notes": "From Street Fighter Alpha Anthology. Also needs dl-1425.bin from your own MAME qsound.zip. No game code or data included."
+}
