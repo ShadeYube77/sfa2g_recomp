@@ -10,7 +10,7 @@
    Q-Sound voices/effects ~1000, ADX music ~3050, PS2 voice/menu bank ~4150 at unity. Tuned by ear
    against the PS2 version: arcade voices/effects lifted most, music a little under them, the PS2-side
    bank (spu_gain, spu.c) level with the arcade voices, everything ~30% louder than the first balance. */
-float audio_music_gain=0.95f, audio_sfx_gain=2.1f;    /* arcade: same loudness as before the PS2-style Q-Sound mixer (which runs ~1.4x hotter) */
+float audio_music_gain=0.95f, audio_sfx_gain=1.785f;   /* 2026-12-18: rebalanced by ear (arcade x0.85) */    /* arcade: same loudness as before the PS2-style Q-Sound mixer (which runs ~1.4x hotter) */
 
 /* volume.txt next to the exe: "music=100", "arcade=100", "ps2=100" (percent of the defaults above),
    "arcade_sound=1" (arcade board Q-Sound with dl-1425.bin, 0 = the PS2 version's mixer). */

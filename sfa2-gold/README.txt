@@ -20,10 +20,10 @@ Controllers (first = P1, second = P2), PlayStation layout:
 Sound: effects and voices (Q-Sound), the arranged soundtrack (ADX streams from the disc) and the PS2-side
   effects (Cammy's voices, menu sounds), mixed at 48 kHz.
 
-seed.bin    - start-up state of the Anthology, made from your own PCSX2 save state with tools\make_seed.py.
 gen\         - the game code (and the parts of the Anthology program it uses) translated to C from your disc
               by tools\setup_game.py.
-src\         - hand-written runtime: disc reader, PS2 kernel (threads), renderer, main program.
+src\         - hand-written runtime: disc reader, PS2 kernel (threads), renderer, main program, and
+              boot_state.c, the Anthology start-up state the game expects.
 tools\       - translator, test tools, prototype renderer. See NOTES.md for the research notes.
 No game data is included; everything is read from your ISO at run time.
 ReShade: the game renders with Direct3D 11. In the ReShade installer pick sfa2g.exe and

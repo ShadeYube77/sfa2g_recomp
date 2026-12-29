@@ -253,3 +253,26 @@ Per-frame order (shell function 0x1CA2D0): +8, +24, +28, +20.
   Game sets mode 1: filters 0xDB2/0xE11 (95 taps), delays wet 0/0, dry 0x2E/0x30, echo fb 0x27FF, end 0x7FF.
   Runs at 24038 Hz, sinc-resampled to 48 kHz; both engines always run so F4 switches seamlessly.
   Level matched to the PS2 engine (qsound_arcade_gain 0.93). ADPCM voices not emulated (unused, volume 0).
+
+## seed.bin removed (2026-12-17)
+- The PCSX2 save state is no longer needed. src/boot_state.c (made by tools/gen_boot.py from the old seed) sets up
+  the Anthology start-up state the game uses, applied in game_load right after the Anthology program and driver:
+  copies from data already in memory plus ~6.5 KB of plain values (addresses, flags, settings defaults).
+  Areas: shell globals 0x19E000-0x19EC00, driver work area 0x1DBE40-0x1DC800, shell heap 0x19D0000-0x19D8000
+  (shell struct, the 12 KB settings/save block at 0x19D1000 with its backup at 0x19D4000, loader queue);
+  Gold also 0x1A2000-0x1A2C00. Upper also loads X_DATA 390 unpacked to 0xB04000.
+- Verified against the old seed build, frame for frame: scripted fight to 3300, 9000 frames of attract, and three
+  20000-frame random-input runs (menus, modes, versus, stages, intros). All identical, both games.
+- Gold: the save block keeps Cammy unlocked, as in the user's state.
+- Follow-up: the option and pause menus need the Anthology's menu font and button icons, which the old seed held:
+  SYSDATA.BIZ (ISO root, unlz_words) unpacked to 0x1A51000 (0xBEA00 bytes) and X_DATA 193 unpacked to 0x1B9A000.
+  Both are loaded from the disc in game_load; the font state (0x1A0CB0) is in the boot table (area 0x1A0000-0x1A3000).
+  Checked with the overlay drawn (OV=1): pause menu, OPTION MODE, SOUND OPTION, CONTROLLER SETTINGS and the
+  random-input runs all identical to the old seed build.
+
+## Defaults from the user's setup (2026-12-18)
+- boot_state.c's settings block (0x19D1000-0x19D3FFF) now comes from the user's settings.sav (gen_boot.py with
+  SETTINGS=...), so a fresh install starts with those options. Checked: new build without settings.sav = old build
+  loading that settings.sav, frame for frame over three 20000-frame random runs.
+- Volume rebalanced so the user's levels are the new 100: Gold arcade x0.85 (sfx gain 1.785), PS2 bank x0.8
+  (spu_gain 0.536); Upper music x0.7 (0.665), arcade x1.2 (2.52), announcer x1.2 (0.444).

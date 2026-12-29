@@ -19,7 +19,7 @@ static const int bank_pack[3]={345,346,344};
 typedef struct { const Smp *s; double pos, step; float gl, gr; int on; } Voice;
 #define NVOICE 24
 static Voice vo[NVOICE];
-float spu_gain=0.67f;  /* PS2 voice/menu bank, level with the (lifted) Q-Sound voices; see audio.c */
+float spu_gain=0.536f;  /* 2026-12-18: rebalanced by ear (x0.8) */  /* PS2 voice/menu bank, level with the (lifted) Q-Sound voices; see audio.c */
 
 static uint32_t le32(const uint8_t *p){ return (uint32_t)p[0]|p[1]<<8|p[2]<<16|(uint32_t)p[3]<<24; }
 static uint16_t le16(const uint8_t *p){ return (uint16_t)(p[0]|p[1]<<8); }

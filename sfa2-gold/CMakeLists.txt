@@ -17,7 +17,7 @@ set(SFA2G_RES "")
 if(WIN32 AND EXISTS ${CMAKE_SOURCE_DIR}/src/sfa2g.ico)   # optional: put your own icon at src/sfa2g.ico
   set(SFA2G_RES src/sfa2g.rc)
 endif()
-add_executable(sfa2g WIN32 ${SFA2G_RES} src/main.c src/osdwin.c src/game.c src/kernel.c src/hle.c src/video.c src/qsound.c src/disc.c src/adx.c src/audio.c src/overlay.c src/spu.c ${GEN_SOURCES})
+add_executable(sfa2g WIN32 ${SFA2G_RES} src/main.c src/osdwin.c src/game.c src/boot_state.c src/kernel.c src/hle.c src/video.c src/qsound.c src/disc.c src/adx.c src/audio.c src/overlay.c src/spu.c ${GEN_SOURCES})
 target_include_directories(sfa2g PRIVATE src gen)
 target_link_libraries(sfa2g PRIVATE SDL3::SDL3-static)
 if(WIN32)

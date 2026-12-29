@@ -26,7 +26,8 @@ void call_indirect(CPU *c,uint32_t a){
 }
 static int afs_raw(Disc *d,uint64_t xo,int idx,uint32_t addr){ uint64_t o; uint32_t s; if(!afs_entry(d,xo,idx,&o,&s)) return 0; uint8_t*b=disc_read(d,o,s); if(!b) return 0; memcpy(g_ram+addr,b,s); free(b); return 1; }
 static size_t afs_lz(Disc *d,uint64_t xo,int idx,uint32_t addr,size_t cap){ uint64_t o; uint32_t s; if(!afs_entry(d,xo,idx,&o,&s)) return 0; uint8_t*b=disc_read(d,o,s); if(!b) return 0; size_t n=unlz_words(b,s,g_ram+addr,cap); free(b); return n; }
-int game_load(const char *iso,const char *seed,char *err,int el){
+void boot_state_apply(void);
+int game_load(const char *iso,char *err,int el){
     g_ram=calloc(1,0x2000000); if(!g_ram){ snprintf(err,el,"out of memory"); return 0; }
     Disc d; if(!disc_open(&d,iso)){ snprintf(err,el,"Could not open the ISO:\n%s",iso); return 0; }
     uint64_t eo; uint32_t es; if(!disc_find(&d,"SLUS_213.17",&eo,&es)){ snprintf(err,el,"SLUS_213.17 not found - is this the USA Anthology ISO?"); return 0; }
@@ -36,11 +37,14 @@ int game_load(const char *iso,const char *seed,char *err,int el){
     uint64_t xo; uint32_t xs; if(!disc_find(&d,"X_DATA.BIN",&xo,&xs)){ snprintf(err,el,"X_DATA.BIN not found"); return 0; }
     disc_cache(&d,xo,xs);                               /* X_DATA in memory: no drive reads mid-game */
     afs_lz(&d,xo,203,0x1c8000,0x40000);                 /* Anthology driver (sub_usa.bin) */
-    /* Temporary: Anthology runtime state taken from a PCSX2 save state (see NOTES.md) */
-    FILE *sf=fopen(seed,"rb"); if(!sf){ snprintf(err,el,"seed.bin was not found next to sfa2g.exe.\n\nMake it from your own PCSX2 save state of the game:\n  python tools\\make_seed.py <save state .p2s> sfa2g\n(see README.md)"); return 0; }
-    char mg[8]; uint32_t nr; fread(mg,1,8,sf); fread(&nr,4,1,sf);
-    for(uint32_t i=0;i<nr;i++){ uint32_t a,n; fread(&a,4,1,sf); fread(&n,4,1,sf); fread(g_ram+a,1,n,sf); }
-    fclose(sf);
+    /* The Anthology's menu font (SYSDATA.BIZ) and button icons (X_DATA 193), used by the option and pause menus */
+    { uint64_t so; uint32_t ss; if(!disc_find(&d,"SYSDATA.BIZ",&so,&ss)){ snprintf(err,el,"SYSDATA.BIZ not found"); return 0; }
+      uint8_t *sb=disc_read(&d,so,ss); size_t fn=unlz_words(sb,ss,g_ram+0x1a51000,0xbea00); free(sb);
+      if(fn!=0xbea00){ snprintf(err,el,"SYSDATA.BIZ did not unpack as expected"); return 0; } }
+    afs_lz(&d,xo,193,0x1b9a000,0x2d0c0);
+    /* The Anthology start-up state the game expects (normally set up by the Anthology menu program):
+       boot_state.c (see NOTES.md). */
+    boot_state_apply();
     size_t mn=afs_lz(&d,xo,526,0x1f0000,0x600000);      /* Gold module */
     if(mn!=0x592b80){ snprintf(err,el,"Gold module did not decompress as expected (%u bytes)",(unsigned)mn); return 0; }
     memset(g_ram+0x1f0000+mn,0,0xb00);

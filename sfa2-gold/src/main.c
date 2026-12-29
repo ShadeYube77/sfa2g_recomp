@@ -180,12 +180,10 @@ int main(int argc,char **argv){
     { char lp[1100]; SDL_snprintf(lp,sizeof lp,"%ssfa2g.log",exe_dir); log_file=fopen(lp,"w"); SDL_SetLogOutputFunction(log_to_file,NULL); }
     char iso[1024];
     if(!find_iso(argc,argv,iso,sizeof iso)) return 0;               /* dialog cancelled */
-    char seed[1024]; SDL_snprintf(seed,sizeof seed,"%sseed.bin",SDL_GetBasePath());
     char err[512];
     SDL_Log("Disc image: %s",iso);
-    while(!game_load(iso,seed,err,sizeof err)){
+    while(!game_load(iso,err,sizeof err)){
         fail(err);
-        if(strstr(err,"seed.bin")) return 1;                       /* not a disc problem */
         if(!iso_dialog(iso,sizeof iso)) return 1;                   /* let them pick another image */
     }
     iso_to_txt(iso);

@@ -1,6 +1,6 @@
 #pragma once
 /* Loads SFA2 Gold from the Anthology ISO and runs it. */
-int  game_load(const char *iso_path, const char *seed_path, char *err, int errlen);
+int  game_load(const char *iso_path, char *err, int errlen);
 void game_boot(void);
 void game_reset(void);
 int  game_settings_init(const char *path);   /* after game_load, before game_boot: load saved settings (1 = loaded) */
